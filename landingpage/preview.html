@@ -1,0 +1,2350 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#F8FAFC" />
+  <title>Mate App Stack — Website, Web App & Sistem Internal</title>
+  <meta name="description"
+    content="Mate App Stack membantu bisnis membangun website, web app, dan sistem internal yang cepat, rapi, aman, dan mudah dikembangkan." />
+  <style>
+    :root {
+      --primary: #2563EB;
+      --deep: #1D4ED8;
+      --navy: #0F172A;
+      --accent: #38BDF8;
+      --success: #22C55E;
+      --dark: #111827;
+      --slate: #334155;
+      --gray: #64748B;
+      --light: #E2E8F0;
+      --white: #FFFFFF;
+      --bg: #F8FAFC;
+      --shadow: 0 20px 60px rgba(15, 23, 42, .12);
+      --radius: 28px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", Inter, Roboto, Arial, sans-serif;
+      color: var(--navy);
+      background:
+        radial-gradient(circle at 15% 12%, rgba(56, 189, 248, .13), transparent 28%),
+        radial-gradient(circle at 85% 18%, rgba(34, 197, 94, .10), transparent 24%),
+        linear-gradient(180deg, #fff 0%, #f8fbff 48%, #fff 100%);
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    main {
+      width: 100%;
+      overflow: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1180px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    /* iOS-style glass header */
+    .nav-wrap {
+      position: fixed;
+      top: 18px;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      padding: 0 18px;
+      pointer-events: none;
+    }
+
+    .nav {
+      pointer-events: auto;
+      width: min(1180px, 100%);
+      margin: auto;
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 10px 12px 10px 16px;
+      border: 1px solid rgba(255, 255, 255, .78);
+      border-radius: 24px;
+      background: linear-gradient(135deg, rgba(255, 255, 255, .72), rgba(255, 255, 255, .46));
+      backdrop-filter: blur(22px) saturate(180%);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      box-shadow:
+        0 14px 44px rgba(15, 23, 42, .10),
+        inset 0 1px 0 rgba(255, 255, 255, .92);
+      position: relative;
+    }
+
+    .nav::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(120deg, rgba(255, 255, 255, .46), transparent 28%, transparent 70%, rgba(56, 189, 248, .08));
+      pointer-events: none;
+      border-radius: inherit;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand img {
+      width: 154px;
+      max-height: 54px;
+      object-fit: contain;
+      object-position: left center;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--slate);
+      position: relative;
+      z-index: 1;
+    }
+
+    .nav-links a {
+      transition: .2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+      transform: translateY(-1px);
+    }
+
+    .nav-cta {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      border: 0;
+      border-radius: 17px;
+      padding: 13px 18px;
+      color: white;
+      font-weight: 800;
+      background: linear-gradient(135deg, var(--primary), var(--deep));
+      box-shadow: 0 10px 22px rgba(37, 99, 235, .28), inset 0 1px 0 rgba(255, 255, 255, .28);
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .nav-cta:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 14px 28px rgba(37, 99, 235, .34);
+    }
+
+    .menu-btn {
+      display: none;
+      width: 44px;
+      height: 44px;
+      border: 1px solid rgba(255, 255, 255, .75);
+      border-radius: 14px;
+      background: rgba(255, 255, 255, .55);
+      color: var(--navy);
+      cursor: pointer;
+    }
+
+    .hero {
+      min-height: 760px;
+      display: flex;
+      align-items: center;
+      padding: 150px 0 88px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      right: -170px;
+      top: 110px;
+      background: radial-gradient(circle, rgba(37, 99, 235, .12), rgba(37, 99, 235, 0) 67%);
+      filter: blur(6px);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      width: max-content;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px 8px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .72);
+      border: 1px solid rgba(226, 232, 240, .9);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .05);
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: .01em;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow-dot {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 197, 94, .12);
+      color: var(--success);
+    }
+
+    h1 {
+      margin: 0 0 22px;
+      font-size: clamp(46px, 6.4vw, 84px);
+      line-height: .98;
+      letter-spacing: -.055em;
+      font-weight: 900;
+      color: var(--navy);
+      max-width: 760px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(100deg, var(--primary), #1B6FF2 45%, var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      font-size: clamp(17px, 2vw, 21px);
+      color: var(--gray);
+      max-width: 650px;
+      margin: 0 0 30px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 34px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 54px;
+      padding: 0 21px;
+      border-radius: 16px;
+      border: 1px solid transparent;
+      font-weight: 850;
+      transition: .2s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), var(--deep));
+      box-shadow: 0 14px 30px rgba(37, 99, 235, .24);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px rgba(37, 99, 235, .31);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, .75);
+      border-color: rgba(226, 232, 240, .95);
+      color: var(--navy);
+      box-shadow: 0 8px 22px rgba(15, 23, 42, .06);
+    }
+
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      background: white;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--slate);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .trust-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .check {
+      width: 21px;
+      height: 21px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 197, 94, .12);
+      color: var(--success);
+      font-size: 12px;
+    }
+
+    .hero-visual {
+      position: relative;
+      min-height: 520px;
+    }
+
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+    }
+
+    .orb.one {
+      width: 180px;
+      height: 180px;
+      right: 10px;
+      top: 20px;
+      background: linear-gradient(135deg, rgba(56, 189, 248, .22), rgba(37, 99, 235, .08));
+    }
+
+    .orb.two {
+      width: 130px;
+      height: 130px;
+      left: 14px;
+      bottom: 32px;
+      background: linear-gradient(135deg, rgba(34, 197, 94, .18), rgba(56, 189, 248, .08));
+    }
+
+    .dashboard {
+      position: absolute;
+      inset: 46px 0 0 28px;
+      border-radius: 30px;
+      padding: 18px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .84), rgba(255, 255, 255, .62));
+      border: 1px solid rgba(255, 255, 255, .92);
+      backdrop-filter: blur(24px) saturate(160%);
+      -webkit-backdrop-filter: blur(24px) saturate(160%);
+      box-shadow: 0 30px 80px rgba(15, 23, 42, .16), inset 0 1px 0 rgba(255, 255, 255, .9);
+      transform: perspective(1200px) rotateY(-6deg) rotateX(2deg);
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 2px 2px 15px;
+    }
+
+    .dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #CBD5E1;
+    }
+
+    .dots span:first-child {
+      background: #fb7185;
+    }
+
+    .dots span:nth-child(2) {
+      background: #fbbf24;
+    }
+
+    .dots span:nth-child(3) {
+      background: #4ade80;
+    }
+
+    .mini-pill {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(37, 99, 235, .09);
+      padding: 6px 9px;
+      border-radius: 999px;
+    }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      min-height: 406px;
+      border-radius: 20px;
+      overflow: hidden;
+      background: #fff;
+      box-shadow: 0 12px 36px rgba(15, 23, 42, .08);
+    }
+
+    .sidebar {
+      background: var(--navy);
+      padding: 20px 14px;
+    }
+
+    .side-logo {
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, var(--primary), var(--accent));
+      margin-bottom: 28px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, .3);
+    }
+
+    .side-line {
+      height: 8px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, .14);
+      margin: 0 0 14px;
+    }
+
+    .side-line.active {
+      background: rgba(56, 189, 248, .85);
+      width: 78%;
+    }
+
+    .content {
+      padding: 22px;
+      background: linear-gradient(180deg, #F8FAFC, #fff);
+    }
+
+    .content-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .skeleton-title {
+      height: 13px;
+      width: 38%;
+      border-radius: 99px;
+      background: var(--navy);
+      opacity: .85;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--success), #10B981);
+    }
+
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .metric {
+      padding: 14px;
+      border-radius: 16px;
+      background: #fff;
+      border: 1px solid var(--light);
+    }
+
+    .metric strong {
+      display: block;
+      font-size: 19px;
+      margin-top: 7px;
+    }
+
+    .metric small {
+      color: var(--gray);
+      font-weight: 700;
+    }
+
+    .chart {
+      height: 150px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, rgba(37, 99, 235, .08), rgba(56, 189, 248, .02));
+      border: 1px solid var(--light);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chart svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .float-card {
+      position: absolute;
+      right: -28px;
+      bottom: 18px;
+      width: 190px;
+      padding: 15px;
+      border-radius: 20px;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(255, 255, 255, .95);
+      backdrop-filter: blur(18px);
+      box-shadow: 0 18px 50px rgba(15, 23, 42, .14);
+      transform: rotate(3deg);
+    }
+
+    .float-card .icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 197, 94, .12);
+      color: var(--success);
+      font-weight: 900;
+      margin-bottom: 10px;
+    }
+
+    .float-card strong {
+      display: block;
+      font-size: 14px;
+    }
+
+    .float-card span {
+      color: var(--gray);
+      font-size: 12px;
+    }
+
+    section {
+      padding: 96px 0;
+    }
+
+    .section-kicker {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .13em;
+      margin-bottom: 10px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: clamp(34px, 4.4vw, 54px);
+      line-height: 1.04;
+      letter-spacing: -.04em;
+    }
+
+    .section-copy {
+      margin: 16px 0 0;
+      color: var(--gray);
+      font-size: 18px;
+      max-width: 670px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 30px;
+      margin-bottom: 42px;
+    }
+
+    .services {
+      background: linear-gradient(180deg, rgba(248, 250, 252, .35), rgba(255, 255, 255, .96));
+    }
+
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .service-card {
+      border-radius: 26px;
+      padding: 28px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(226, 232, 240, .95);
+      box-shadow: 0 16px 40px rgba(15, 23, 42, .06);
+      transition: .25s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 54px rgba(15, 23, 42, .10);
+      border-color: rgba(37, 99, 235, .18);
+    }
+
+    .service-card::after {
+      content: "";
+      position: absolute;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      right: -55px;
+      top: -55px;
+      background: radial-gradient(circle, rgba(56, 189, 248, .11), transparent 68%);
+    }
+
+    .service-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, rgba(37, 99, 235, .13), rgba(56, 189, 248, .12));
+      color: var(--primary);
+      font-size: 24px;
+      margin-bottom: 22px;
+    }
+
+    .service-card:nth-child(3) .service-icon {
+      background: linear-gradient(135deg, rgba(34, 197, 94, .14), rgba(56, 189, 248, .1));
+      color: #16A34A;
+    }
+
+    .service-card h3 {
+      margin: 0 0 10px;
+      font-size: 23px;
+      letter-spacing: -.025em;
+    }
+
+    .service-card p {
+      color: var(--gray);
+      margin: 0 0 18px;
+    }
+
+    .feature-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 10px;
+    }
+
+    .feature-list li {
+      display: flex;
+      gap: 9px;
+      align-items: flex-start;
+      color: var(--slate);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    .feature-list li::before {
+      content: "✓";
+      color: var(--success);
+      font-weight: 900;
+    }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: .9fr 1.1fr;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .why-panel {
+      border-radius: 30px;
+      background: var(--navy);
+      color: white;
+      padding: 34px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 30px 70px rgba(15, 23, 42, .2);
+    }
+
+    .why-panel::before {
+      content: "";
+      position: absolute;
+      inset: auto -90px -100px auto;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, .7), transparent 70%);
+    }
+
+    .why-panel h3 {
+      font-size: 32px;
+      line-height: 1.12;
+      margin: 0 0 14px;
+      letter-spacing: -.03em;
+      position: relative;
+    }
+
+    .why-panel p {
+      color: #CBD5E1;
+      position: relative;
+    }
+
+    .stack-row {
+      display: flex;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 9px;
+      margin-top: 28px;
+      position: relative;
+      scrollbar-width: none;
+    }
+
+    .stack-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .stack-chip {
+      flex-shrink: 0;
+      padding: 9px 11px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, .08);
+      border: 1px solid rgba(255, 255, 255, .10);
+      font-size: 12px;
+      font-weight: 800;
+      color: #E2E8F0;
+    }
+
+    .benefits {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .benefit {
+      padding: 20px;
+      border-radius: 20px;
+      border: 1px solid var(--light);
+      background: white;
+    }
+
+    .benefit strong {
+      display: block;
+      font-size: 17px;
+      margin: 7px 0 5px;
+    }
+
+    .benefit p {
+      margin: 0;
+      color: var(--gray);
+      font-size: 14px;
+    }
+
+    .benefit-num {
+      color: var(--primary);
+      font-size: 13px;
+      font-weight: 900;
+    }
+
+    .process {
+      background: var(--navy);
+      color: white;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .process::before {
+      content: "";
+      position: absolute;
+      left: -150px;
+      top: -190px;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(37, 99, 235, .25), transparent 70%);
+    }
+
+    .process .section-copy {
+      color: #94A3B8;
+    }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-top: 44px;
+      position: relative;
+    }
+
+    .step {
+      padding: 24px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .055);
+      border: 1px solid rgba(255, 255, 255, .09);
+    }
+
+    .step-no {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      font-weight: 900;
+      margin-bottom: 18px;
+      box-shadow: 0 10px 25px rgba(37, 99, 235, .22);
+    }
+
+    .step h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+
+    .step p {
+      margin: 0;
+      color: #94A3B8;
+      font-size: 14px;
+    }
+
+    /* Pricing Section */
+    .pricing {
+      background: linear-gradient(180deg, rgba(248, 250, 252, .5), #ffffff 40%, rgba(248, 250, 252, .8));
+      position: relative;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+      align-items: stretch;
+      margin-bottom: 56px;
+    }
+
+    .pricing-card {
+      border-radius: 28px;
+      padding: 34px 30px 32px;
+      background: rgba(255, 255, 255, .92);
+      border: 1px solid rgba(226, 232, 240, .95);
+      box-shadow: 0 16px 44px rgba(15, 23, 42, .06);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      transition: .3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 24px 60px rgba(15, 23, 42, .12);
+      border-color: rgba(37, 99, 235, .25);
+    }
+
+    .pricing-card.featured {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F0F7FF 100%);
+      border: 2px solid var(--primary);
+      box-shadow: 0 24px 64px rgba(37, 99, 235, .16);
+      transform: scale(1.02);
+      z-index: 2;
+    }
+
+    .pricing-card.featured:hover {
+      transform: scale(1.02) translateY(-6px);
+      box-shadow: 0 30px 72px rgba(37, 99, 235, .22);
+    }
+
+    .featured-badge {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(135deg, var(--primary), var(--deep));
+      color: white;
+      font-size: 11.5px;
+      font-weight: 900;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 999px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, .35);
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .pricing-header {
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--light);
+      margin-bottom: 22px;
+    }
+
+    .pricing-no {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 900;
+      letter-spacing: .08em;
+      color: var(--primary);
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .pricing-title {
+      font-size: 28px;
+      font-weight: 900;
+      letter-spacing: -.03em;
+      margin: 0 0 6px;
+      color: var(--navy);
+    }
+
+    .pricing-subtitle {
+      font-size: 15px;
+      font-weight: 750;
+      color: var(--slate);
+      margin: 0 0 12px;
+    }
+
+    .pricing-desc {
+      font-size: 14px;
+      color: var(--gray);
+      line-height: 1.5;
+      margin: 0 0 20px;
+      min-height: 42px;
+    }
+
+    .pricing-cost {
+      background: rgba(241, 245, 249, .7);
+      border-radius: 18px;
+      padding: 14px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .pricing-card.featured .pricing-cost {
+      background: rgba(37, 99, 235, .08);
+    }
+
+    .pricing-cost-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gray);
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .pricing-cost-value {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--navy);
+      letter-spacing: -.03em;
+    }
+
+    .pricing-card.featured .pricing-cost-value {
+      color: var(--primary);
+    }
+
+    .pricing-body {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .pricing-plus-badge {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--primary);
+      background: rgba(37, 99, 235, .08);
+      padding: 5px 12px;
+      border-radius: 999px;
+      align-self: flex-start;
+      margin-bottom: -6px;
+    }
+
+    .pricing-group-title {
+      font-size: 12px;
+      font-weight: 900;
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      color: var(--slate);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pricing-feature-items {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .pricing-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .pricing-item-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(34, 197, 94, .14);
+      color: var(--success);
+      font-size: 12px;
+      font-weight: 900;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .pricing-item-content strong {
+      display: block;
+      font-size: 14px;
+      color: var(--navy);
+      font-weight: 800;
+      line-height: 1.35;
+      margin-bottom: 2px;
+    }
+
+    .pricing-item-content p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--gray);
+      line-height: 1.45;
+    }
+
+    .pricing-btn {
+      width: 100%;
+      margin-top: auto;
+    }
+
+    /* Comparison Table */
+    .table-section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 32px;
+    }
+
+    .table-card {
+      border-radius: 28px;
+      background: #ffffff;
+      border: 1px solid rgba(226, 232, 240, .95);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, .07);
+      overflow: hidden;
+    }
+
+    .table-responsive {
+      width: 100%;
+      overflow-x: auto;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(37, 99, 235, .2) transparent;
+    }
+
+    .comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 14px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(226, 232, 240, .8);
+    }
+
+    .comparison-table thead th {
+      background: #F8FAFC;
+      font-weight: 900;
+      font-size: 15px;
+      color: var(--navy);
+      border-bottom: 2px solid var(--light);
+      position: sticky;
+      top: 0;
+      z-index: 2;
+    }
+
+    .comparison-table thead th:first-child {
+      width: 34%;
+    }
+
+    .comparison-table thead th.featured-col {
+      background: rgba(37, 99, 235, .08);
+      color: var(--primary);
+      position: relative;
+    }
+
+    .comparison-table tbody tr:hover {
+      background: rgba(248, 250, 252, .85);
+    }
+
+    .comparison-table tbody tr.highlight-row {
+      background: rgba(37, 99, 235, .02);
+      font-weight: 800;
+    }
+
+    .comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .comparison-table td:first-child {
+      font-weight: 750;
+      color: var(--slate);
+    }
+
+    .comparison-table td.col-center {
+      text-align: center;
+    }
+
+    .comparison-table td.featured-col {
+      background: rgba(37, 99, 235, .03);
+      font-weight: 700;
+    }
+
+    .check-yes {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(34, 197, 94, .14);
+      color: var(--success);
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .check-no {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      color: #94A3B8;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .pill-spec {
+      display: inline-block;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: #F1F5F9;
+      color: var(--slate);
+    }
+
+    .col-starter .pill-spec {
+      background: #F1F5F9;
+    }
+
+    .col-growth .pill-spec {
+      background: rgba(37, 99, 235, .12);
+      color: var(--primary);
+      font-weight: 800;
+    }
+
+    .col-enterprise .pill-spec {
+      background: rgba(15, 23, 42, .08);
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .cta-panel {
+      padding: 52px;
+      border-radius: 34px;
+      background:
+        radial-gradient(circle at 82% 25%, rgba(56, 189, 248, .36), transparent 28%),
+        radial-gradient(circle at 15% 85%, rgba(34, 197, 94, .25), transparent 25%),
+        linear-gradient(135deg, var(--primary), var(--deep) 56%, #173CAD);
+      color: white;
+      box-shadow: 0 32px 80px rgba(29, 78, 216, .28);
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 28px;
+      align-items: center;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .cta-panel h2 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 4vw, 52px);
+      line-height: 1.02;
+      letter-spacing: -.04em;
+    }
+
+    .cta-panel p {
+      margin: 0;
+      color: #DBEAFE;
+      font-size: 17px;
+      max-width: 670px;
+    }
+
+    .cta-actions {
+      display: flex;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn-white {
+      background: white;
+      color: var(--primary);
+    }
+
+    .btn-glass {
+      background: rgba(255, 255, 255, .11);
+      border-color: rgba(255, 255, 255, .25);
+      color: white;
+      backdrop-filter: blur(10px);
+    }
+
+    footer {
+      padding: 34px 0 46px;
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding-top: 26px;
+      border-top: 1px solid var(--light);
+      color: var(--gray);
+      font-size: 13px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .footer-mark {
+      width: 12px;
+      height: 12px;
+      border-radius: 4px;
+      background: linear-gradient(135deg, var(--primary), var(--success));
+      transform: rotate(45deg);
+    }
+
+    @media(max-width:960px) {
+      .nav-links {
+        display: none;
+      }
+
+      .menu-btn {
+        display: grid;
+        place-items: center;
+      }
+
+      .nav-cta.desktop {
+        display: none;
+      }
+
+      .hero-grid,
+      .why-grid,
+      .cta-panel {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding-top: 135px;
+      }
+
+      .hero-visual {
+        min-height: 500px;
+        max-width: 680px;
+        width: 100%;
+        margin: auto;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .services .section-head {
+        align-items: flex-start;
+      }
+
+      .steps {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .cta-actions {
+        justify-content: flex-start;
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+
+      .pricing-card.featured {
+        transform: none;
+      }
+
+      .pricing-card.featured:hover {
+        transform: translateY(-6px);
+      }
+
+      .mobile-menu {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 82px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        padding: 14px;
+        border-radius: 20px;
+        background: rgba(255, 255, 255, .88);
+        border: 1px solid rgba(255, 255, 255, .95);
+        backdrop-filter: blur(24px) saturate(170%);
+        box-shadow: 0 16px 45px rgba(15, 23, 42, .14);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(-10px);
+        transition: opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.3s;
+        pointer-events: none;
+      }
+
+      .mobile-menu.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateY(0);
+        pointer-events: auto;
+      }
+
+      .mobile-menu a {
+        padding: 12px 13px;
+        border-radius: 12px;
+        font-weight: 800;
+        color: var(--slate);
+      }
+
+      .mobile-menu a:hover {
+        background: rgba(37, 99, 235, .07);
+        color: var(--primary);
+      }
+    }
+
+    @media(min-width:961px) {
+      .mobile-menu {
+        display: none !important;
+      }
+    }
+
+    @media(max-width:640px) {
+      .container {
+        width: min(100% - 28px, 1180px);
+      }
+
+      .nav-wrap {
+        top: 10px;
+        padding: 0 10px;
+      }
+
+      .nav {
+        min-height: 62px;
+        border-radius: 20px;
+        padding: 7px 8px 7px 12px;
+      }
+
+      .brand img {
+        width: 124px;
+        max-height: 44px;
+      }
+
+      .mobile-menu {
+        top: 72px;
+      }
+
+      .eyebrow {
+        width: auto;
+        display: inline-flex;
+        white-space: normal;
+      }
+
+      .hero {
+        min-height: auto;
+        padding: 120px 0 64px;
+      }
+
+      h1 {
+        font-size: 48px;
+      }
+
+      .hero-copy {
+        font-size: 17px;
+      }
+
+      .trust-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .hero-visual {
+        min-height: auto;
+      }
+
+      .dashboard {
+        position: relative;
+        inset: auto;
+        margin-top: 28px;
+        transform: none;
+        border-radius: 24px;
+        padding: 12px;
+      }
+
+      .app-shell {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .sidebar {
+        display: none;
+      }
+
+      .content {
+        padding: 16px;
+      }
+
+      .metrics {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+
+      .metric:nth-child(2),
+      .metric:nth-child(3) {
+        display: none;
+      }
+
+      .chart {
+        height: 120px;
+      }
+
+      .float-card {
+        right: -5px;
+        bottom: -8px;
+        width: 165px;
+      }
+
+      .service-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding: 10px 4px 24px;
+        margin: 0 -14px;
+        padding-left: 14px;
+        padding-right: 14px;
+        scrollbar-width: none;
+      }
+
+      .service-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .service-card {
+        flex: 0 0 85%;
+        scroll-snap-align: center;
+      }
+
+      .why-panel {
+        padding: 24px;
+        border-radius: 24px;
+      }
+
+      .why-panel h3 {
+        font-size: 26px;
+      }
+
+      .benefits {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .benefit {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        grid-template-rows: auto auto;
+        gap: 4px 14px;
+        padding: 16px;
+        background: rgba(255, 255, 255, 0.6);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+        backdrop-filter: blur(10px);
+        border-radius: 20px;
+      }
+
+      .benefit-num {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+        align-self: start;
+        font-size: 14px;
+        font-weight: 900;
+        background: rgba(37, 99, 235, 0.1);
+        color: var(--primary);
+        padding: 4px 8px;
+        border-radius: 8px;
+      }
+
+      .benefit strong {
+        grid-column: 2;
+        grid-row: 1;
+        margin: 0;
+        font-size: 17px;
+      }
+
+      .benefit p {
+        grid-column: 2;
+        grid-row: 2;
+        margin: 0;
+        font-size: 14px;
+      }
+
+      .steps {
+        display: flex;
+        flex-direction: column;
+        gap: 0;
+        position: relative;
+      }
+
+      .steps::before {
+        content: "";
+        position: absolute;
+        left: 16px;
+        top: 26px;
+        bottom: 26px;
+        width: 2px;
+        background: linear-gradient(180deg, var(--primary) 0%, rgba(56, 189, 248, 0.2) 100%);
+      }
+
+      .step {
+        position: relative;
+        padding-left: 54px;
+        background: transparent;
+        border: none;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+
+      .step-no {
+        position: absolute;
+        left: 0;
+        top: 10px;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 13px;
+        margin-bottom: 0;
+        z-index: 2;
+      }
+
+      .step h3 {
+        margin-top: 4px;
+      }
+
+      .pricing-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 16px;
+        padding: 16px 4px 24px;
+        margin: 0 -14px 32px;
+        padding-left: 14px;
+        padding-right: 14px;
+        scrollbar-width: none;
+      }
+
+      .pricing-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .pricing-card {
+        flex: 0 0 88%;
+        scroll-snap-align: center;
+        padding: 28px 20px 26px;
+      }
+
+      .table-card {
+        border-radius: 20px;
+      }
+
+      .comparison-table th,
+      .comparison-table td {
+        padding: 12px 14px;
+        font-size: 13px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .section-head {
+        display: block;
+        margin-bottom: 28px;
+      }
+
+      .cta-panel {
+        padding: 34px 25px;
+        border-radius: 28px;
+      }
+
+      .cta-actions .btn {
+        width: 100%;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+
+    /* Floating WhatsApp Button */
+    .floating-wa {
+      position: fixed;
+      bottom: 28px;
+      right: 28px;
+      z-index: 9999;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #25D366, #128C7E);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(37, 211, 102, 0.45), 0 4px 12px rgba(15, 23, 42, 0.15);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      text-decoration: none;
+    }
+
+    .floating-wa:hover {
+      transform: translateY(-4px) scale(1.06);
+      box-shadow: 0 16px 32px rgba(37, 211, 102, 0.55), 0 6px 16px rgba(15, 23, 42, 0.2);
+    }
+
+    .floating-wa:active {
+      transform: scale(0.95);
+    }
+
+    .floating-wa svg {
+      width: 32px;
+      height: 32px;
+      fill: #FFFFFF;
+      display: block;
+    }
+
+    @media(max-width: 640px) {
+      .floating-wa {
+        bottom: 20px;
+        right: 20px;
+        width: 50px;
+        height: 50px;
+      }
+
+      .floating-wa svg {
+        width: 28px;
+        height: 28px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="nav-wrap">
+    <nav class="nav" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Mate App Stack">
+        <img
+          src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAf0AAAEPCAYAAABIlh2aAAAACXBIWXMAAAsSAAALEgHS3X78AAAgAElEQVR4nO29e3RkV33n+911SqUqqd0qZyAPMNMycEHKYEs2ARsy0MVkMu27ZoUWCZD0BbvVSSC87JZNCME2+BhiAubRcgIhxkBXBzKdubPuWL73rkn3cMElOy+YJFZDWK3JhFgixoANtmTs1quq9v3j7F2169SpqvPY51m/z1rVKlXVOWefo9P12b/9+G3GOQeRPEYe/71JgE0CQOsvxJh8tlJ/1s0bUZeJIAiCSDeMpJ8MCj/44BzAKgBmOcNBgHV+QAjfVgFYBrACoFZ/1s1LERWVIAiCSCkk/RgZ/d7tFTDMc2AOYBMAFNcrkmeuKgCbAJYALNafdfNKiMUmCIIgUgpJPwZGH71tDmAmGGasV1jrR/uvwZQfnisAywDM+rNurmkuOkEQBJFiSPoRUvzuB2YBLAI42ClrZmvNF+/Zon4fFYBlAPP1Z928puUECIIgiFSTi7sAw0LpkfebjPOHGOcHAQCcA5yDcQ4G8ZNzy9icA63XYL0O3toGXdsIzXfv8yA4X8k/fsdCXOdNEARBJAeK9EOm9C+3lAG2BMCSvS065/ZoXYn6eUeE334yuAWgYyP5+30cmK8/+xYa9U8QBDGkkPRDZOw7N88CrApYffe8S8a2CoBTM7/eCsA5MFT2nn0riZ8gCGIIIemHxPj6+2YB1HjHqPy20bsqAEBHJcBPBaA9ELBvBeAcgMreT5L4CYIghg2SfgiMr/3uJIAV+zQ87iBjSVczf7gVACvi/8n3k/gJgiCGCBrIp5l9D7+3zDhfYhwT6BiAh45Be+qgPACtQXnMNiive9AelH1y531Cvtc+pm1/M4yjFs8VIgiCIOKCpK8bzqvgfKZT1kBnBaAtcbuQgSAVAHipAMwUvv/BxXguEkEQBBEH1LyvkYu+/Z45APcC9ib5zub5/k3yfQb6+e4CsJehowvgdbs/fRul8CUIghgCSPqa2P9Pv13mwBqACUfJO46yD1IB6NgoSAVgHcDszs/cRv37BEEQGYea93XB+SLjfEI2sbeb5NtN7u0m+179/LA1yffqAlCa6wcm7kHH+w5dAAcATsl7CIIghgCK9DWw/x9vmgTwMABbRM5s+fS733eeZ++lBaDjQx5bAFrvb3Jgcuc5t1O0TxAEkWEo0tcA49zsFZF3RuxwiNgHtwDYBwJ2tgAAfloAbIMEJxinaJ8gCCLrUKQfkPLqgtWXz0RfvkRE3K2r6zAIz10LgNiZEvG3E+0oTwK0AFjvs83t536w3HWCBEEQRGagSD8onM8xiL78jggffebRw0MLgO29EFoAAIBxPlF65P1zUV8+giAIIjpI+oHhc/1XvwtYAXCSvMcKgH3efp8KAEmfIAgiw+TjLkDaYZwftprNudWE3mp751YLuvR662XxXvtjnV0AUvzWC+BM/QCUfTLwzg6C7veU35nye/t4AGsXGpyBpE8QBJFhKNIPwMXfelelu0keXYPyfLUAODXz9xyYB9ctAD3TAVstABNj37llNp6rSRAEQYQNRfoBYJxXRLjsEEGLJ35aAABroJ86yLK1T+uXEFsAKgBW/FwPgiAIItmQ9IPAMQlFvs5N9h4rAEB3M7/vCgBs+ndVAaAR/ARBEBmFpB8ABj7ZGbGz9mh4+Y+rCgD6bOOtAgDGwZXfmVIhcFkBqHi4BARBEESKIOkHgfNWVMwU4XurALTfVCsBfisA0t3+KwAEQRBEViHpB4BxPgOgO2L3VAFom7pXK4C7CgCg+t9/BcCep5cgCILICiT9IHAp645pb94qAOIJV4TvvQJgHZgpH/JbASAIgiCyC0k/AAy8S66eKgDKyP9gFQDxnvK7vwoAQIE+QRBEdiHpB4HzdQZ2QFrUUwVA/sP1VAAA2S/vtwKA7jECBEEQRKYg6QeB8zUAB+SvTLFo3woAMLifP4IKQN8xAgRBEETmIOkHgHFsOEoefSoA8DHQr2cFoP27nwoA4JgOmBLzEARBZBRKwxsEzlcsWyqL2IjfO1LiKg/Y3meALT0vOreDmi4XaB9PHNN+PPRKByyPNzAd8Fos15IgCIIIHYr0A8DAVzqT80BE5EpnOZfxtNokL7bxOdXPet/eAuA8KM9HOmCK9AmCIDIKST8InNesJw7z3hXBMi0VAPv7CKUCsDG1WPN9PQiCIIhEQ837AfjBy05uMI5znU3o6NGELt7raLKHrUm+VxeA0lw/sMkerffVLoDuFfUcVwS8L7aLSRAEQYQOST8wvOpu+Vt/FQCm9LkHqQD0XMK3swKwFNdVJAiCIMKHpB8Uzpe6BSojdgSrANgHAgaqAHSWx6ECsAmQ9AmCILIMST8g37/q1Brj/FT3KHoEqwC0JM81VQAGzhJYevJn/3AjhktIEARBRARJXwu82lfW8FgBUKTtaipgnwqAh2mCZvTXjSAIgogSkr4Gvnf1F2vg/D513rvvCoBTM7/nCoC9z35gBeDUEy/59Foc144gCIKIDpK+JhjnCwx8sztad18BsA8E9F8B6PGecwVgE5wvxHXdCIIgiOgg6Wvi0Vd+aQ2cL3YPynNZAWhJOfIKgPmjyz9DffkEQRBDAKNV1fTy3L98U40zHLR+Yx0/eMfvnUvbcGZb6qbjd2Yl01F+d95n5zF5Vxm63rvvh7N3z7k5L4IgCCL9UEY+7fA5xrEGsAnYMt+pmfnQ/gEw1u7fh6gAqJWxjux9DFzJ/tednrf9e99Ff8DOAXw++PkSBEEQaYEi/RB47l8cmQVYDQwT1itWhN0Vrbd+sI4KgIrfFgBAtAI4twBsAqzy+JX3UJ59giCIIYKkHxKX/MWRWQ7UAEzYZdySvIOQI6gAbAKs8thLP0fCJwiCGDJI+iFyyYO/NgugBsYm2le5uw/eTwXAitiV19xVADYBVH7wc18g4RMEQQwhJP2QEeKvApixXlGF7LcC0PEhtxWAcwDmfvCyk2s+T4UgCIJIOTRlL2QeedWfrTDOK+D8lFwAx3lFPdiy86FjWl7ntD14yAXAwTi/i3FeIeETBEEMNxTpR8jzHvjVOQCLHDjg2M+vvwVgnYPNf/+qUzVd50AQBEGkF5J+DDxv+Y0mGFsAMNGaS6+3ArAOBvN7V3+xqr3wBEEQRGoh6cfI85bfOA9gAYzNAEoyHYdBeNz2u3xuqwAsA6g++sovVcMrNUEQBJFWSPoJ4HnLb5wEMAegAsYq6NMCYKsAbIKhBqAGsKXv/vyfrkVSYIIgCCKVkPQTiKgETIKxSQCTtgrACoANgK088qrTlDOfIAiCcA1JnyAIgiCGBMq9b6N06PwsgFnx68rW2WlKZKNQuma1AqAifq1tnZmqxVYYgiAIwhMU6QuE7BcBuUJei3MA5odd/qVrVm1JhlpY1+fM1FBfH4IgiDRA0kdL+DVALpDTxSaAyrCKXwi/hkHXh8RPEASRaIY+I58L4UO8VxOfHSpcCB+Q18f6LEEQBJFQhlr6LoUvGTrxuxS+hMRPEASRcIZW+h6FLxka8XsUvoTETxAEkWCGUvo+hS/JvPh9Cl9C4icIgkgoQzeQL6DwVTI5uC+g8FVocF8CKB06X4Y1K2XS5SbVrbPT1dAK5ANxDgtoTxUdxOLW2eml8ErUTenQ+UkAJtxfZ4n26y2ul4n21OM00fNvVzp0vgLrPihHWiL3rAFY2Do7neikaUMlfY3Cl2RK/BqFLyHxx0zp0PkqgKMeN1veOjtd0V8a7wT4P/uarbPTNe0FcqB06Pw8gJMBdqH1evv8myeJS7fOTq+pL4hK1Qr0fTeFxamts9PzcReiH0PTvB+C8IEMNfWHIHyAmvqTwKSPbQ6WDp1f0F0Qn1Th756s6C2GM0pLShAOioqDLiY17isOJnu8lnThAym49kMh/ZCEL0m9+EMSvoTEn05OxH1Plw6dN9GdDCppLEDP/xtTwz4IYiCZl37IwpekVvwhC19C4k8n1bgOLJpzb4vr+G5Qxhro4IDmaJ8gHMm09CMSviR14o9I+BISf/qYEdF2HFRjOq4XdEX5ElPjvgjCkcxKP2LhS1Ij/oiFLyHxp4/bor6fxXgC+xoYiUJzlC+haJ8InUxKPybhSxIv/piELyHxp49qVAdSpr4lHd1RvsQMYZ8E0SJz0o9Z+JLEij9m4UtI/OlipnTofNAR6m6pIuGjtEOK8iUU7ROhkinpJ0T4ksSJPyHCl5D408VxkRwlNNLQrC8IK8qXmAG3T3RymIyT+Gufj7sAukiY8CVS/LEn8EmY8CVS/JTAJx1US4fOz4aRcSwtzfohR/mSA6VD5+cDZOozYWXjO6CtRNFxKqSkSssh7NPOGsK/NwKTCeknVPiSCVhNlnFHtEtI7vUh8aeDA7CEEsYXWxXJvD/tzCGacprwOZZCBBiT4nvRT8raWQAn/Bxb8Bqf263ZM/HpIikZJpNA6qWfcOFLZkSEFIvUStesziPZtX4Sf3o4Xjp0fklnNJaiZn0gutaIoNE+/H7flA6d93tIedxaoB0QoZLqPv2UCF8yF+OxJ2M8tluojz89VEUzd2DS0qwPtHLsR1l5NiM8FjEkpFb6KRM+4Q4Sfzo4AH3T+KpIz/9h0+d2t/vcjkbyE9pJpfRTKvxajMdO/IhSBRJ/OjhcOnQ+UOtVmpr1A0T561tnp00A9/k8tOlzO4JwJHXST6nw12Pu51qCtcxtWkjcdEfCEd/N/Glq1heYPrdbtP30CkX7hFZSJf2UCn8T8fbnY+vM1BpSMJXEBok/+ciZKX6oIiX/jwNE+ZsQ10dU+v1OGzN9bkcQXaRm9H6KhR/7HH0A2DozVS1dswoAJ+MuiwcSk+eA6Mnh0qHzc1tnp5fcbpCmZn2B6XO7RVtOgyr8nXfgkfzDToiJpVbCyFsRJqmQPglfDyR+IiSqpUPnJ918+aWtWT/giP2q+svW2emqWLXQz/5M+/4IT9wf0n430/bdlPjmfRK+XrbOTFUBHIu7HB6hpv5kMwFr3IgbqkjX/2XT53aneiSaob79bDGBlHWdJlr6JPxwIPETIXBQNNv3JG3N+gGj/F5yr8L/oFrT53ZEuEzGXQAvJFb6JPxwIfETIWCK5vsu0tasLzB9brfc6ztAdIFQtE/ERiKlT8KPBhI/oZl+o/mr8P7/eRPAeoDy+CZglG8OeL/qc79u9k0QfUmc9En40ULiJ3rgN5lMVzN/gGZ9E9bKZXFg+txuYE4O0dd/yuf+KdonApEo6ZPw44HETziwAv/pY0+UDp1fKB06XxHCN33sY3nr7LTfZvBAhBzlS4Kcm9tjEEQXiZE+CT9eSPyEHZE+1m9CmROwpkmdgL9m/Xmfx9WB6XO7Tbdz6cV3ht9rS9E+4ZtESJ+EnwxI/IQD84g+hbMZ1rrqgwhpxH4vTJ/HCbotoRfXiamSQOzJeUj4yYIS+BAqW2en10RCmRMRHTK2Zn2BGWDbFR+Z3zbh77uPsvQlg1NIWdKkWKVPwh/Mxd+6fhYMFc4YAFbbmL4r9OOS+AmVrbPTi2JFvbDn2MfarB8wygeAezUVxS0mUiacuNg6O83iLkNSiK15n4Tfn5/4h3fO/sS33rUC4CFYUdYJAA+VV4+vTKwuhN6UTU39hI05hN/MH1uzvjx+jMf2A/XtE56JRfpirfQaSPiO/MQ33ymvz4zD2zMAahP/80YSvzMk/hAQSWXmQzxErM36GqL8uDDjLgCRLiKXfkv4jJHwHfhX33yHmwrRBIDaxD+S+HtA4g8BsZKe3/n7/Yh7tD6QXnlStE94IlLpd0X4jFmPZBOd8L/xdi8tIBMAavv/8SYSvzMk/nCYh/5m/lib9VMc5UtSteALES+RSb9vk35yxR+d8M+9zU+XhyX+//VuEr8zJH7NiGb+OY27jHu0PpDeKF8yE+J68UTGiET6rvrwkxf1Ryb8Z/kTvsQS/z/9NonfGRK/ZkSa2bs07Cr2Zv0MRPkSM+4CEOkgdOl7HrSXDPFHJ/yV39IxqHECQO0iEn8vSPz6MRF8MZy4R+sD2ZHlQYr2CTeEOk/f9yh9KX7OdRfJDZEJ/9krb50FWA16ZjFY4v/2eyo/fsHHQi07zeMnts5Ob4i5+w/53EXszfpCklmI8iUmgErMZUgkIsFUFKwlPWFSaNLXMi2PsajFH53wH3rLLJg24UsmANT2fft3Kk+/4E4Sfzckfo1snZ1eKR06fzuA2zxuGnuzvsAMsO06wlkBsAznqbpuOCju7ZrG8mQFr/eob0qHzs9unZ1O7ODKUKSvdR5+dFF/dML/+7fMgoWWp8AS/z+/t/L08z9K4u+GxK+RrbPTpoj4vYjKS7P+hvdSDUZE+UEyDFbC6pooHTq/hmCr/FV0lYXwRaK7EbX36YeWeCfcvv7IhP+Tf/+bUSQmssT/8Hupj98Z6uPXy7yHz3pt1g/r/6QZYNtTIY9FqAbYlvr2ib5olX7omfbCGeEfnfD/7jeizEQ4AaA2/vDvkvidIfFrQvzfudHFRxPRrK8hyq/qKUlPFhEsF4KpqRxEBtEm/UhT6+oTf3TC/9tIhS+xxL/2PhK/MyR+TYjovd80vnUA8wkYrQ8Ek+Jy2H3mIhdCNcAuKNoneqJF+rHk0g8e9Ucm/J/621+Pc60BS/zrJP4ekPg1IQYvXQrgNfbH1tnpSZHGN1Y0RPlRzTgIehxTRyGI7BFY+rEvnuNP/NEJ/38cS8LiQhMAamPrN5P4nSHxa2Lr7PTa1tnpmv0Rd7kUzADbrkdVcREtIqcC7IKifcKRQNKPXfgSb1F/ZML/6a8nQvgSS/zfuYXE7wyJP+OIv22QKN/UVBS3BI32EzttjIgP39JPjPBVBos/QuHPJ+/6SLH9C4m/B1kUv98pb2s6CxEDTucdZPrfZtRJV8T31HKAXYQy3XEAuhdjksRxLn5JdFl9ST+Rwpf0jvqjE/7Xjib3+rTEfyuJ35msid+E93S59yUoq9givItvGQ4D4UST+TF4F9NdACY9bqOFrbPTFQC3w3uZl+Ez0g+wtsKm32MOQnxv61jvIWzWkfDxFIx7THqTaOHbaZ9bZML/ma9dN8vBamBsAmDgDABj4GBAz+cMHGhVWJw+yxkD5HOxTefz9j6c328/5wwA2CYYq2xd8qHQr0npmtV5+EngE08aZklk9wxBEERUeIr0UyV8QEb80Qn/b65L0/WZAFArPvIBividyVrETxAE4V76qRO+hRXNRiH8v742jdfHEv93Sfw9IPETBJEpXEk/tcIHKltnpkIX/nP++s1pvD4SS/yP3kbid4bETxBEZhgofRJ+f57zV6kWvmQCQG30UZPE7wyJnyCITNBX+iT8/jznL9+UxuvTC0v83yPx94DETxBE6ukpfRJ+f577l/9HGq/PICzxf/92Er8zJH6CIFKNo/RJ+P157l8cSeP1ccsEgFrh+x8k8TtD4icIIrV0SZ+E359Lsi18iSX+H3yIxO8MiZ8giFTSIX0Sfn8uefDX0nh9/DIBoDZC4u8FiZ8giNTRkj4Jvz+XPPCrabw+QbHE/9jvkfidIfETBJEqcgAJfxDPG07hSyzxP34Hid8ZEj9BEKkhV7pmtYx0Cm0uEuEvv3ES6bw+OpkAUMs/fsdk2AcS4r8x7ONoRop/Mu6CEARB9CMHaxWrtAnt1NaZqVpExzKRvusTBhOIaPWorTNTflZWi5vIrg9BEIRfcgAqcRfCB4sRHmsuwmMlnSivRTXCY+mC7hWCIBJNHsCBuAvhBpbj1kqrnCGKZn0FivLbRHkt1iI8li4yea8UjmyXYVW0Jz1uWgOwuHu6uKG7TL0IUFa/bABYUX6uhHm+hSPbcwhpzfoe1MTPFQBru6eLtNR0ysnDGhCX+C8r3mTIFRpo7hooXbM6G7H4iegpx10AAigc2a4AWIK/74iDABYKR7Znd08X13SWqw+LAI5GdCzJYfWXwpHtdViyXNo9XVzSdZDCke1ZAPfq2p9LDtrKAFhdb0uwzm8t4vIQAcnB+uOlguZea4ZhlM2o90V4rF6si0fcRHkt0thUnoR7RTcmggUFUY91mIzwWL04AKvicW/hyPZG4ch2tXBke1LDfpNSET4I4ASAhwtHtlcKR7bnYy4P4QE5kC8dcCafLZSuWZ2M6KhmRMdx4hSAS5/82T+c3Jj+g0kAlwK4K8bymFEcpHTNagXRR2s6MOMugE5ElH9w0OdccFST9NLIBKx7+eHCke1aBq/DDICThSPbayT/dJATzeRpnBu9JKYbhsq/HPw/47o+x574N5+af/Lf/OGafGFj+q61jam7FuIqT/3Zt4TepSJyRqSm9Unh2NbZ6ax1OZkJ3VdaOQhL/mbcBQmBA7DkvyK6IYiEkgNSmxRlBkAtEvG/+j9XEe31OfbESz5d7fXm5tRiFRGXZ+/Zt1TDPkhKk0QBlvCrcRdCJxqjfMkwR/t2bhNyTEpzvU5mANQo6k8urU5yEn9/HolO/MeeuKy38CWbLz5RRUTl2fvJW6thH4SEnzjMlOwzrUg5ZlH8E7Ci/vm4C0J007HgDom/P4+86s+qCPf6HPvRZX9UdfvhzReFLv5jez/1/mqI+wdAwk8aIUT5Eor2O8my+AESfyLpWlqXxN+fR/7t6SrCuT7HfnT5Z6peN3rqRZ+sIqTy7JLw+5FJ4QvMlO47jcwgnYmo3HKS+viTRZf0ARL/IL6rX/zHfjTzx1W/Gz/1v32iCs3l2f3pD1Q17s8REn7yCDHKl1C0383hjEfE1bgLQLRxlD5A4h/Ed3/+P1Wh5/oc+2EA4UueeuHHq9BUnp2fvq2qYT99IeEnFjMjx0gbZtwFCJGZjFdqUgXjnPf9QOma1XkAJyMpjT7OwVp2N/T0n8/5qzfPg+EkBwMYAxjQeg5mpRZgTLzW9fzY47Ofreosz0Xffs88BzvZVRbluZXugDmV69jOc0yt5XHCtfAH3JsxkGnhiyj//ogOd2kY2dwKR7Zr8N9Scfvu6aLp4hizsBLlVMRDV8vIsd3TxWqf41YQ4O+ze7rIBn1GjC+YhZXkqAIrSZaOivn67unipIb9EAHpGelLKOLvz6Ov/FIV/q6PduEDwI9f8LEqfJYnUcJPHpkWvsDM6LG0snu6uLJ7uljbPV00d08XK7CSZulYFTL2LJS7p4sb4tyqu6eL87uni2VYS11vBtz1AerbTwYDpQ+Q+Afx6Cs8i//Y41fcUw2nNMDTL7izCo/l2X7O7dVwStOGhJ9cIujLt5OZvv3d08U1If9TAXd1OIkj+XdPFxdhRf1BxR97pYZwKX2AxD+I773ii1W4uz7HHr8yPOFLnn7+R6twWZ7t536wGm5pSPgpwPS53Sn4XxfC7zETye7p4jyCr5GRyGhYrK5nBtxNJXhJiKC4lj5A4h/E967+kyqs6+NUI94EcOyxKz9XDbsckqcvbYm/Z3m2L4lE+JMg4SeWgFG+Cf+jszMT7SuYAbdPpPSBVsQfpFIzqakoRAA8SR9ItfjnozjQ9676kyqsm/tGWKuu3Seezz720s9XoyiDyjOXfqQK64vEXp7JrUs+FFV5FkHCTzLzPrc7JQbjLcJ/06/pc7ukEnTdiMQ179uoBdj2gK5CEP7J+9lo68xUtXTNKpCuUf1ziGhFwe9fdWpDHCsRKxg+M/n7a4i3PIcHfyRRDI3wRaTtd0XDKmAN/ioc2a4COO5jH0cLR7bNrKzLLq5F3MUIk7W4C0AEw3OkL0lhxJ/YZjMiUQyN8AWmz+2Wd08Xa8rvQSqUfstAEIRHfEsfSJ34s7bsKaGfoRK+jihfIiJ1v6PXM9O3n5Xz6AMFTyknkPSBVImfpB8f98VdABcMlfAFps/t1nskkXF6zS1mgG2TRNBpaaEnFPOLmE5YCbCLc5qKQgQgsPSBVIh/EwnpXx9SzLgLMIChE37AKN90elE09/tNUpP6aF9I0Qy4myQHJwsINiB3TVM5iABokT6QaPFvwkrJuxZ3QYaVrTNTK0jmvQEMofAFps/tNtF/hPpQ9u0L4dcQcJaKbZxEYhC5828LuJta8JIQQdEmfSCR4pfCT3LteShI4L0BDKnwA0b5i7uniz2boHdPF5fgfy53KqP9wpHtOVgR+kzAXSWuG6xwZHtSzMzQMVMr6HRGQgO+puz1I0HT+Uj4CSNB9wYwpMIXmAG2dRPJm/D/NzYRUU4NByZFoiI3VNBelEbX/POqpv044uHcJsVjDsErMpLlrEzLTDsDV9nzS8yr85HwE4zreyO8VfaGVvgikn7Y5+anRKrZQccow+q/9dvU7XsFvoCr7MXJwFXoIl4FUTevSWrXxbChtXlfJcbmXK3CZz3Qse+kE9a5x9zUP7TCF5hhbyua/4P07S8E2DatzMddgBCx53QgYiQ06QOxfLkHFr5bwWWxEhDlucck/qEWfsC+fK/Ns0GkP5/E1eZC5K4MS3ET2a7QpA7tffp2Iu7HXfAr/AHyUt9zbHOW2/Ow+ktCxMO5Aw7n7/fcI743hlr4AjPAtjUPfcKSZfhrap+AFe2bPrZNG8u7p4tZbtmoUF9+sgitT99OBH38x0T06IkewmM9fgKd0uMOr6VG/D7OHeg+565z9Xr+Pe8NfZdx6IUfsC8/DjYBTPabKeBEyvr0z8GSoqtzTFmf/iaAhR5JnIgYCbV5XyXk5lxdwmewrol8MOUns73PHH629pv0Jn+P565eg1yPz/bbd19CvzeGXPgCM+4CeERG+1nl1O7p4qzXSk1KWIdVmanGXRCim8ikD4T25a5D+E4yN/o8cspPuwQ75O/5bCLA57nnHV5zqgg5HWMgod0bJPygfflxspDBvv1NAK9zMwsipdwHYHb3dJFmTiWUSKUPaP9y9yx8hyjcHr2qUs+Lx4jykK/1EqB8tI7n47xCweW5q5KX525/7lQJCnzu2u8NEr7EjLsAPslStL8J4HZYXRZZTFKzDGta3lxGWy8yQ2R9+nY09PEHjfDtknZq1jYm7vx3Bwov/5m3s9H8S/hu4x92vv69zzz1nhymCEgAACAASURBVK+sw+rLboqH+lz+Lh8AktHP7+HccwByo3/8ywdyr5p8Owr5y7Db+GZj+Z//ePcd966hfb5O10D9CSBAH7//S0bCF6SwL9+Op779BPbpn4OVdKcaVIYJ7NOXKZmrGZ59kDlikz4QSPw6hd8SPNrRLgNglD996PLCz/3MEhj2Q2zKOXtq9+vffd3mu85+A23hNdApfS3y04mHc7eE/ye/OmP820vvRQ77eXtM31PNBx9+3c61p78J5/OWv8sKT1Me35f4Ofd3b5DwW4gUqmls2le5ffd00XTzwQRIfxNWjvkagCWdI9cTIv1zEOeX0RaLzBOr9AFf4tctfPnoaLIuf/IXLi+88pL/ihy7SOwAAMDBAM5/vPPAd17/1G9/5RuwRKc+7PKLXfxez33086+/3Ki8wDp3Js7Z2hHQ5D9unP2fb9h92391Onf5sEf9AHyI/9D5eXi9N0j4LTIQ5UtcR/sBpb8Mf4vCrInHSphN2xqkf7vP7WoANqifPhvELn3Ak/h99eHLp8pDjWxl/7Xsrx7Zf+srLyv9xxd+iRu5i5QdARACZACa/OntpX+89scf/stvAqgD2LP9VCsBscjfz7kXPvq/X5Z//WVfQk6cu136ANDgT9f/bOW6vZv//B8A7KLzvO3nHkj+HsRPwreRkShf4iraDyh91y0KcRBU+runi4kZX0TER+QD+ZxwOYArDOHLAWoF8Sjuf+/Vs6X/+MI/bUX4vcixfcW5F39x3++8YhbAqHgU0D3Yree0Pi/n4hUPwm+d++iH/sNs/pcvG3zuBttnHLniT0bMX5wFUEL7/OVgR/Xc1fO3l20gQuSD7w0SfgcpHrHfiyyO5CeIyAk9I59bRHa2FVgjjQ8rb90HwPSaaW9Ak7Z9dHoBQOGid798pjT3opPIsX2uDpJj+0pvmK7yevM3nvnk176BzvnqdrE1xbFbET9jjIUR8bs8dwNt4RcKt/37mfyvzZ7khstzN9g+4+jLvsD3mm+p3/GVb6K7Atnv/D2d+9bZ6Wrp0PkVWKld1ShuGcDC1tlpanbsxgyw7SaspWLDwG8UPkxZ+ggiNBLRvK+bAdLLo1v4oxfd+LKZsTdMfQFGriU9rgak9uZ9uXsG8CZ/eutPv/WWZxa/9g0AO+KhNntH1tTv59wL7/+FmZHrrvwCjNw+LrdsNek7NO9DuTYN/nT9c197qxD/DoBtcc725v7ATf2S0qHzla2z0zWv2w0LGvryj4WVWKVwZHsJnZV6Lwzs26fm/d5Q8z4BJKR5Xyc+IvzR/VL4biN8Ozm2r/Sml9wzfvzlMwCKaEfQ8jiRNPX7OffC+//dzMi1V34BbiN8Owbbl3/L1ffkF278JTh3c+ThnOHPXmbXkPAHYgbYdj3kTGpBFuLJ0rx9goiFTEnfIfGMXXqtAWuQwl942czYG17sX/iSHNtXevNL7hk/ftXlsMQv5ReJ+F0Iv+vcAwtfYrDx/A3jH8gvLLwWneduT2akTfyEMxr68oNIeSBiPvdygF1Q3z5BBCAz0reJw55oRu3H1i98iZEbF+KfQYSD+1xUdrrOffRWTcKXjKBo3HDR+/M3Okb86vmr5x3ZwMYhYj7AtpuwEsmETZBjULRPEAHIhPRdCr9zlP7Cz+kVvsTIjZeuveyzYwtXyaZ+dVS7dvH7OXftwpeMoGjcsO8DDuJXxxKo4k/FWgVpQUTAQYS4GEUKVdF9sB5gFxTtE4RPUi/9PtJT56C3IlwApYtueGk4wm+VwmrqH7uh1ccv+/mdprT5Fn+Pc7fPv+8499FbXjMzcu0V+oUvkeI/fvwwrOl8Ts396nQ+Er8+FmBFwn6paiqHG8wA21K0TxA+SbX0bf3YTgvHqFHuKIDi/nddOTv+xqnPhyZ8iZEbL113+WfHbni5nMveK+r3Jf4e594rB8EogOLoew/Ojlx35edDE75kBEVjYeLW/MLxX0K70mNv7reLn/r4gxNEhKd0pox1wRKs7gS/kPQJwgeplb6HkeqyWXt0//VXzoz/2vQ9oQtfYon/7rEbrrocbek5DXDzJH4/5z76vsrMyLGX3hO68CXd4i8oj1BG9ROBMKM8mOhGCGPQYJDuiSyvDhekgkVkiFRK35fwj7/08vFfnfpcZMKXGLnx0tHL7x47fpV9Op/rPn478i24Ff6tr7l85OiVn4tM+JIRFHMLE7fmFxb6id++LDGJ3z8L8P7lvgzg0oijfACAmBN/DN7LvInekb4Jf+MFlhFt94ZnxMyHu3xsuglgTm9piLSSuuQ8HgeujUIK//UvFv3YDJ4T0CivOybnUZ7LN3nH/hnQaD6z9aVvvuXCib/5BqwENrviIRPZ9E3gY78McBa+rEi0hX9L5fLCtVd+oZVpT6kzcNt5hHZt9th2867ND9VPLP7f6ExetCd+xr5OAUEQxDCQqkjfx0h1IfwXhTdozy1Gbrz45svuGbvxajmP3yni7RnxK7iP8G+pXF54c4iD9txiRfzvz994k9Oo/siSFxEEQQw7qZG+B+G3RqtPJEX4EiM3Xrz2cifx92vqV+e024VvH7DYnoefFOFLRlDMLez/AImfIAgiPlIhfZfJZzoWz5k4fuXM+K8kSPgS7+JXz3XQDIVkCl8ixG/c1BJ/v9YOgBL4EARBaCXx0ncQvipD+5x0KfzZRApfIsV/0ysGid9J/obt0S38N80mT/iSlvjfbR/c53TuassGQRAEEZBES7+P8FX5dSSgmVh4abKFL2mL32lUvypAuwgdWzYAjBZvOTiTaOFLpPjf/W57xG/PX9Alfor2CYIg/JNY6bsUfof8LnrL/OHxuRedSrzwJUL8JUv8TtnrZF933uHRmp0AoFi8OSXCl4ygmLth/+0jb7vtbXCu7Nj79qmZnyAIIiCJlb6C+oWv9m13pJrd/9ZfP7zvjY07YWAsnmL6xMiNF6+duadkNfWrA9zsIlQrOGqEXyz+7qvTJXxJAQX8Tv6GkXd+8LfQfyZDVzM/iZ8gCMI7iZS+wxe6U6TfkuD+t/7G4X1v2PsYK+6lUwRGbrx43cw9pRtfoS7So8pfrQQUlPdGi+991Uzh2ivCT60bFmNN4N25hZF33fFWODfvqyl60/n3JQiCSAiJk36PkfpOI/YNAPn9b3/ra/e9YecTqRW+xMiNF4/OfLa00NXUr8q/1ZwPoFR8z6tmC9ddEX2mPd2MNcFv4jeNXP+Rt6F7ECNF+wRBEJpInPQdcBJ+DkB+/zvePrfvly+cYKMpF77EyI0X52fvLt1wlRS/lL/6vAigWHz3z88Ujl4RXS79sBlrgt/UfPfIwsfegc7R+/YFebLxtyYIgoiBRKXhdTEfvzVaf+KG639l/Jee/FRL+IzZ0uFazyNLNTsoDS/E59zss9l8Zuuzf/fO7U9//VsA6rDS0kqM4vFXvGT0LT/3GW7kxt2cR/vaqK/HeG0e48C3DeCfR4DcCPACDv78OvBTdeCCwdmnxj+694njd6GdorgOStNLEAQRmKRL3y58A0C+fNONrx+75rHPsGKdAUD90Qnsffti1B8ZQ/2HDGjuwCg/A+N5F1C44gKMZzWRKukzgDeaz2z/0d8e3777f5xHW/ps9B0vnyq+4+V/CMMYd3seSZE+//Md8P+rAfbPBcAoAUYJTPxEbhR4IcBf+yT41ZucfebiD+999O0nYAlflb58kPQJgiA8kmTpq2vEtx7l9/zOG8Z/8dG7OQfbfugF2HrghWj8KA80t4HGDnhzG2hsA40L4I0doLGFkRdfwL43b/P8Ac5SI33xvPkvm19ufPvJFc4A44U/MZN7Xvk/eBV03NLn/7TH+R1PMXybCdEXgVxRkX7Rkr4xCpYbBX9+Hfw3v9PEmbE79n7/Nz8JS/iyxaOBdrRvHTdJNzFBEESCSar0GRwi/Yvf9743lF7x2D3bf//i3IW/+lnwZwDe3AWaO62HFH27EiDea+xg7FcuNMZ/mRlpkn5LxgEEHaf0m//lyQZffMawxF4AckWb9KXwrfdZriA+V0Dz1x+u43/l7tj7vaOfQOdKfDLSp2g/BIzy1CyAMoCKeGlSPJzYALAinq/I3xsbq1lem54IEaM8NQnrfquIl+T9aMd+7601NlZXHD5HKCRG+oOS8Vx8y61vzJVLdz/z1asL/EIO4HtAcxe8af2ElL8UfWPbqgS0KgW7QGMbo6/eql/0WyxP0g9f+s0Pf7/O/9te3hL8KJAbBcsVAcMu/9G28NlIS/pgBvhVT+zy4o/v2Lv9TR8H9euHgpD8HKwv2YOadrsO64t4BUCtsbFac1mWCgBTUxmiZA3Ags7KjlGemgOwEGAXc2mofIn7rwLrHpwFMBFwl8uw7rslt/fdIIzylIl2JcQttcbGqqnj+Eo5JmHdE7MeNtsAYMoKUSqkX3j5F5+fu+jFf8N5cz94HWjWW9JHcw+c7wEt+e+AN9Tof1eIX1YKtjH66u36RW9DnqTvf5+Drk3zjsfq/M938+0o3mq6l834yI2CiZ/WYwSMFayBfbkRIf88wAwwsKf51nd/ceevX/cQSPpaMMpTZVhfHvMADkRwyE0ANQBLsL6Mu2QkvtAejqAsYXFfY2N1TtfOjPLUGoL9bW7XLR1diPtvHtY9GOb9twmgCmCxsbG65mcHRnlqHsBJn8fX9jcQ5ViEv0rRemNjdRJIx5Q95Pb/7H8GcvshW/2ZaPVnBsDynY9cAcwoCNG0m5DbUWUROw+O5X98N6vHfV5ZxRK+jPCLIqoXffdGESxXtCoATEb0eTA2AuQM5W9r3ZpW/SO3j439688Wrvi0UxMf4QGjPFUWUcsagNsQjfAB64vqMKwvzzWjPFUVklex/542tN2f4gs+6N9mQcg1MRjlqUmjPFUF8CSAEwj//psAcBzAw0Z5qiZakrwyGeD4fo7XhVLx8NsK0rrOiZd+8Re+fj2QuwyAFVGynPIwgFwejOVFhFgQUaMllXZ/cQnIqSPFi9h5YDz/NIlfO807HqvzM428FLxjH74x2n60+vHzSiUuJ/7WSiZelrssd/HL3gVbXz7hHtFcvAZL9kGbUIMwAeAorMifcMbUsI8JBOse0IaobFZhteQcjakYBwHcb5SnlhwqnIklYEuDZFk+Sbz0kStcDwBgTLQcy2hfCsKwmoZzI0IeojnZKAHGGFh+DDDG2lPEckL8RhHbD5L4ddL8sBC+qGix1uj8sc7peaLixXLFdpM+y1uRPzNasreifPH3BgNyo9cXrv4viYpc0oJRnloEcC/ilb2dqFoZUoWmKF8Se7SvVDbjkr2dwwBWjPJUIipE/dAk/HOwxksASLb0efHf/91rgdy/tr74lWZfNdJneWXwl9VvzGS/sVEUEX5RyL8E5Mc65LP94L78039M4g9K48OPC+GLiD5XbAveKIHlLdFbD9mfP2IN6mOyH99oPZhs5keuPZaAsYncvhdcJw5J0b5LRIR1PO5yOHAu7gIkFFPjvmKL9pXoPmmVTcAqzwnRzZTIQEKj8CvqGJrESN82EEuMYxt5bTvSA8ByYMiBqX35HQO/CmJkuDVKnBlFIK9Emh3ib8vfEj9I/D5pC39UiehldD8mmvfbyXiYED9a/frKwL3ciPj7yocS6YMBbOQwSPiuEV+6SYmw7CzGXYCkoTnKl0Qe7Yvj1ZDce09yFEAtaeLXJPxTsAkfsFY0SyocLDdpPRV9+bxpiYADjDFw+Rqa7fe5ARjiZzMPxuvgUJuMGTiTad2tLgMOYOdBngcu1Pe9PdHXJHE0fv+HivCF4FstLKPonK5XUCJ6NbLPiVH6QHsQH+sUPmvVT19tLwON3HdGNKsm9Ut3vbGxWo27EAnEDGGfMtoPY99diCl4NSQvuu/FDKzBeomY46+pon6qsbE67/RG0gVnfcG3hJ+DpWgDAAfjTWs6GssBnAOsKSoB3JI+awBcNBU3DTGlLCeajgGOXGu2GgfHzoMsDzxD4ndJp/DlID05dqI9VQ+Gre8+J2dbSNmrYrfLXmnpAeRzkvwARORSjbscfTDjLkDSCCnKlywY5anFsOfti/tuCekRPgAgKUl9whY+kKDmfcCpiV+dCy4jwO4+fcbyYDlr2hfLKcldlNH8MNRpY2OAMa4M8htrNUnv/MVF1MfvAkv4PN8aMNlq0re6TmC0B1AyZW6+HLFvNeOPWDMvWF5M1zO6/8ate6BdCSj+4jcrshwU5fdkAcn94t3sEeUnPpFMyJgh7jv0vn2lSZ8GaPogCuEDSY/0GVPTr6Ad+XHlNftzQ6SYyVnN+LxhyaRpDQizugXEVDDGwJBrJZ+xngM7DyIPPF0fp4jfkfpHfiSELwfljbVmTFjP5bTJgvWcqc36eaulpdVfL+qdreZ7ZjuaQ7KhxoUVgIQ/gHkN+zgHq7VgBQ6pdcWXvEyRKrOqucno59iX39hYXTHKU6eQ3C6JfmwiwBiFkKN8SdjR/iKspvIwWIc1A8BO0AySm9A0lz4IUQkfSKD0Oedcyc53DoxZN5Fd/kCnCFrS563PMDHHmyMH5BjQZECOQU7+k1nvGJrg7Rx4ivifqY+/nSfuGsVJf+HLxXOKVoKkXKEtfCF9Bpvwu5rv0fk7s78HbH/1qg0Sfm9En2oQgWzCSuFa6/chIQ/5mSXl+BVYU4TmHMrRV46NjdV5MZXKS5pRlSDiOQWfXSIa0r2aAbd3Q2h9+yGMH9lEO3vjUr8PKml8vWb36xrZHgdRCh9IoPSBDvGvQf4HVtfi4Wp0j/brrc+oWVoZGBrttLFNtINLyHSyHGr7ARNtBRTxd1L//R/W+Vn0EH7RJvzR9lS8jhH5asY9tekejoJ34BwJfyCVoNsH6eMUAqzBiiwrsFodjsKK1gbmp7dVJjxhlKeCfIGv6crV7oWIonyJ9mhftPjomokhK4Wuyyju1RUAi+J+c1Pxcy3JsFDG3RwOuCtP55JYmXHOeenQt+4Dy3VfEGaThbWBfGK9zgyoK7AyMHDZgszbA8UYGDjnALeLX0T8DzTzwIX6+DuSe62ioP6RH9X52abVh+8k/Nwg4edtwgc6K2puYABlcXNDkOlH9+kc1KRUAOZ17TODmBEeK4xoX1f+/GUEXCRI3G+zorXoRI+PHYt75ogy/iFod4jnykuiBvJ1wYx7Abbp7rNCIPYIUhkAyET2PnSk7S0oKWHlYL8SYIy2RqPvPDCWf+YzfGgH97WEL1Mc25v05UDJnG7h2+boW9Dc7nAZ9sF0kRIgyt8EcJfPw2qbt68s3BSUU42NVW1N7Y2N1UUAV8C6TpJNAFdkSPg3+mmtSLT0t85MbQCodn/5D5BFh/xlyl4hfuS6xM/EOu/d4m9PQ9tZHk7x1z/yRFv4ajN+S/hiSp4cme9L+E5/X8e/8amts9NrIZ4uAcyJPlIiGkyf2y3CfwVY50j+OQSfJRJKU3tjY3WlsbFabmysMvEoxz01T6Pwj4mKjWcSLX2Bic7amqCXKOyDwGR/sZIExiHi70wkU2xHsLlO8V8YIvHXP/pEvdkhfLUyZBO+bdBeT+HLxXSsXzCwAtdmEzS3OwomYGUom4+7IFknYJQvl4o95fPwuqL9oJWHcxr2kQo0C7/qd+PES19E+x7XqB4g/o6mfpkCdqRb/Hk5Gl0Vfyl/4Y+yL35H4ed6RPitnAguhN/CS18+AGCeonzXrAXcfgLASaM8tSFyk88lLU1pRjB9brekNIPHFu2LeyKowAYO7MwCSRE+kALpA8DWmakagGPetlJlr6Rx7RJ/XolSRcTfWglOydevJvB5YDzT4reEb0+8016zoNW8rybdaSXcEQsg6RX+sa2z032n7RAd6GrClEvg3gvgSaM8tSIqAXJUPuGTgCP2TflENFcv+9xP0GjfYzDWxXIcsyWiRnSXrSEBwgcSPHrfztaZqWrpmlXA8yIEyph8NX+/OnrfNqpfpoVtjeTPM/CGLYHPA9Y8/rF35lJzDd1Q/+gT9eZ/F8J3GrTXavlwGrSnpNdV8+UHF35Vy8kNCSLJzTr0TwObEY+jAGCUpwCreVZOmarF3WeaIuZ9bndKNOurLMJfkpqgI/mDjv0YhkG5k9CzDoG2GQepiPQlW2emqvAc8QOdopHRfzsSbUX8LYENGtU/BuSKVlP/p5uZifj3pPB7jtKXrw8apU/CTwBmRMeRlYATAB4SXQJLojVgMqIypArRSuI3k1zV/oJIXrPuc39Bov1A0h+UdCcjHECChA+kTPqABvHbluoFbE39ivh7j+of7ezjz4D49z76ZFv4fUfp9xO+unAOSPgxIr4k/Db7BmECVrKREwAeFl0CkS/tmnBMn9v1aw73u88gfftB/qZx3Jtp5JTuKYapkz4Qgvjtffyq+J1G9dum8+2mXPx7d9qF32eUvttpeST8JDAHx5kvkTIDqwKwZpSnFodd/rqjfIkQg9+/9bzP7YL0Ua8F2HaYOKp7/EwqpQ/oFr/D4L5+o/odpvPtLhdTKX5H4fcbpe92Wl4LEn5ciFHRFfhv+tXJBIDjsORvxlyWODF9brfuIuLz20d+IIYpmmsRHy/NLOnMnZFa6QMRiD/nbTrfbq2Yv/CpemrEv3fnE/Xmf4ez8HPFOKblkfA1IwbWzSI5zakTAG4zylO1YYv6A0b5povPBBkY52b/RDzI3Bla/r+kWvpA2OIf6SN+dZEZW8SfAvHv3vlEvXm2h/Bb/flOws+T8FNGY2N1o7GxWoH1/yQJUT9gyW/YxG/63E6uONcX0bLjN1lP1NH+MP3ddaBN/KmXPhCi+JFr9187id9wEH+uiN3lYn4rweLfvfNJK8I3RCTvWvgii2Gv1LotSPhJpLGxWm1srE7C+r9yLubiAFaf8DCM4A4a5XtZFc/0eQw/2wapQFKqZ+/MwOfSzyqZkD4Qkvhlyt5e4rePdM+1I+bdWjG/9am9xIm/Q/i5omjGty+Pqybc6RQ+61oeF0BHLn0SftIR8p+FtSDJXYi3AnBQrIiWdcwA21bdflDM4b/P53G8RvtrPo8DkPT9ctgoT1WD7CBTiWX8J/ARMCby+PCOpmorvQ+3qkhNWL7jTXCMik+oy/o2xIea2L2f5zm262PXjybiOu9+TA7aK4qZCTKqHxWZCNV+/HZzvozuWUv0jISfAUR//wLQShM6B+vLuILg2cO8YCLDiVoCRvnLACY95jxYgf812k24r2Sswf95TRjlqVlK5uSLo0Z5quZ3Kl8iZKQTf+JXs/axtsO7xM/a4jeU1wCRxc/atP16Dns1lt/Cdr10fSHWa20Jn+VhyHXvS8o8/DGb8G1RfleEb4i9kvCzgmg+rqqvCVnNKo+wKgITRnlqLsPJWswA2x4EcL+mcrjhgFGemncplBWI7Iw+WYD/6YLDzkmjPLXh5/9M5qQPhC1+KBE/V7dS6Hx9t4Y8j1H8u3c+UW9+GQ7CV553CH+kT5M+CX9YEIlgauproiJQQbtFIGi2MUkFGezfDxjlx4UJd9F+LeBx5ozy1KRDWmHCHVWjPFXx2lqSmT59O/76+J1W52PtBD72Pn4RDbNcu2mcib79zj7yIvbuH81v/cFO5H38ux97st74MkSTvk34ObmwkE34rCDyFJDwiU4aG6u1xsaq2dhYnWtsrJZh/R/TMR0wq328ZtwF8IGrvn0hmyCD+SaQ4W6dPtwOX+PPupAj+ie9bJRZ6QNhiz/fQ/xFZ/Ebo9irRSv+tvBHRb+9XfgOEX5X8h0SPtEbMSiwAj1fYpkipVG+xHT5uWrA4xyOITFQnBwTleYqLPkHZQJW8h7XU/kyLX0gTPHne4hfToOzi9+KqPfuL0Qi/k7hq4vnKMLvmJqnCL9j0B4JnxiMhi+xtMqxH2bcBQiA25H8VQ3HOhmG+I3yVNkoT5liOeiaWAgqzvwAHQvnNDZWTfjPq6Diaepr5qUPRB3xK9GzKv5cezpc2OLf/Xin8JErOgs/NwrWEr1t0F7OAAk/GxjlqXnx5Tcf8qFqAbZNSsZALaQ8ypeYgz4g+uN1iOukzqmbIm1tDcBtsAYbHoQ1o2FFZ0pbDziulNfYWJ2H/ymWKgfdTuUbCukDYYk/7xzxqyPj8yXAGAPyY1a0nbci7rD6+Hc/vlFvfJnlpeiZMQaWH2uP0hfP2xURh/S6JPzMIPLcn4T15XdSLH1rhrTsbSWEfaYVM+4CaMBttG9qOt4JEZFP+t2BjO4BPATn2SYHYPWDz/s9hg8GLY07Dz25Mo66qTgNjfSBsJv67YP72oP4rEqAFL94bpS0i3/n45v1xpdz+fYKeePKanlj3YP2WsIvkPAziGjKtH8JTMCqAKjL3k5qONac2K9fMjNfOyNRvsQc9AER7evonwas6/awaIqfc7uRUZ6aNcpTi7ByBwy6DydgVYBN36V0z/Kg6Y/Kwlg6xH9iUIUmk1P2+hHJdL7urcDAwTnven3vqzzP+Va9tFAK9LfY+fhGvfH/yXn4o52tDblit/BplP4wsID+U+rksrcnjPLUOqzm0BUAK33WbW8hKhUVWEl9gszXBoJP/0oSZtwF0IirefuNjVVTSFpXLofDsAb5AVbXzwoAp1TEMofEAR/HuE009c97SHMcCo2N1Q0h6xqCT4M9aZSnVnpN5Rs66QNhi5/3Fr/BlUqAfL2J+v08v8W26qXj/sS/84lNS/i5XsKnUfrDRo8ovx8HYIn7qNhevt6rr30W+ubor2clMY+GKD+ssQ2T8CdGwP28/TlYctZ1X0gOIryWk8OwRBv7lNHGxuqKuH9qCH4Na73m8A+l9IE4In4Oe9IeBiay/nLUvworc59H8e984qn2PHyj6Cx8GqU/jAyK8t0SRTO1GcExosIMsO2ymP6oHRFF+ktP7j7aXxPRfpQZBHUQZcrpvgjxL8D/30oygXbyno5WjKHq07cT/6h+IWIxuK/+1UJ++65t1338O5/4sdKHP9rut7cLXx2lb0+tS334mcNHlB8n5/zmEE8aGqJ8upsV7wAABnZJREFUU09JuhHXOEgiHdPlcWpIYc6GkAa2+kL8rXRcwxk4dJsNtfSBMEf1O4i/1cxecpjOJwf3FfLbdw0e3Lfzyafrja8YSmpdZR6+EH/rPXXQXkcfPgk/o+iK8sNmE9nKvW4G2Pacm3EUATEDbOt6BT4hrdfB+vumgcSVU1zDuzTsasY+lW/opQ9EOZ1P9rePtqfz5cdb0/ms98axd38pv/MHe3W+3eySP99q1HdObNXrXxkREb6ckmc92tG+ulzuaFv46ih9RsLPKLH3T7pkPiurrGmI8qNIR7uEYIIz3X5QjNGoIFjrQhSsA6gkMf9/Y2N1AXpyIBwVMxsAkPRbRDudr9Ruhm9NpxsD8uOt53v3j+cv/EYuv/P5ve29P7/w5N5/u/Dk7ud2trfmm/n6V4t55MeF8McV4ctc+rJPX1ktzy58ivCzTNIHxW0CeF1WBu8JzADbrkfRxSH6doNULlxH++J4K7AqoDqSz4TBfQASvbyvSN6jY3Dncfm3I+krRLdIz4gQctEWkZeAvKgI5MfAt8ew9//uK+7cvf/i3bsvunjv/xkr8p224Fkr0c5Ye3tDjhVQl8alUfpDxhKSG2GdgxVZZUb4YtpX0qN8STXg9qaXDzc2VjcaG6tzsJr7k3JPykrnXNxT9VwyBz1z+E8a5akKSd9GZIP7jIJN/Erinny7qV5m1GP5cTBjvPUaWo+S0odvRfeOwqdR+kOD+KKdhHUf6/iy0MEmgBsbG6uJjqx8EmTQ5Cb05K93hYa0uZ6ifeW4S8o9GZf8N2ElEZpMU6VTSd6j47qZJH0HIlmkh430FH+7ud9q8of6uzFuqxR0Cl+OHeho0keOmvSHELEC3iyAK2ANCorjy3YdwI2wvmiTvoyq56hPjPoOkphoMYZo04xre3FPTkLfksxuUO9B08f1DvL3WQuwbQtR5jkEH3S4wWSWOKKb0jWr8/A8X1K5npyL3znAm+LRAOd1gNeB5h7A94DmLnjT+onmnnh9F2jWwXlD2QfarQa5zrECjI1YA/ZYQbyXVyJ8GrRHWAhJVZSH34Qt/ViH1cWwFMGI9A5EU/sSvJ/XMgDPzb1iZHQQ6V8axyAyozxVQ7AuiUH55N2WYxKWzOYClsfOOVjT1apBW5bEFNgleC+fr3tqQFlmYbUs+bnn1gHMkfQHEJ74G0L49Zbg0dwDb71Wt97nTbGt3KeQtyp2Kf9WJSCvJN4x2q0NrdYHVfSepE/CzyBi5PmkeMwCKIvHoKQl52BFQWviIVP4roVRTiL7iHtxFu17EegvW/s9WIN1D6ahrz4WSPouCE38aIqoviF+yhYAEeHzelv6rUjfPiVQVgBkhG+05+BTHz5BEAShQNJ3SSjihxr1N0SE3wDQAJriJxefb+2vPUYAcnCg8px1RPbyJ0DCJwiCIEj6HtAnflhybzXdN8BF9N96QK0Y8PauGAAokbzys6M5Xw4iBEDCJwiCIACSvmf0il+RuhA972gFsPfnA12zApADs0f2rf578XkSPkEQBAGSvi/0i5/bfjbF6ntO0gcsuTOwVjSfa08TVIWvrP5HwicIgiBI+j7RKv6W2G399x19+XIbVegMXTkBrDeDjNAHSPgEQRCZhKQfgMDiB3rL3ynC51z4W4pePLdH9CR8giAIwgGSfkD8iR/oL3/lM9zeOgAlulexyx4OnxkICZ8gCCLDkPQ1oE38gCL5fu8B7WZ+J7F7lj1AwicIgsg8JH1N+Bc/4Cj4jrfd/o18yR4g4RMEQQwFJH2NBBM/4F/+vmUPkPAJgiCGBpK+ZoKL345Dn34wyauQ8AmCIIYIkn4I6Be/QO/fioRPEAQxZOQGf4TwytaZqSqs9aKTCgmfIAhiCCHph0SCxU/CJwiCGFJI+iGSQPGT8AmCIIYYkn7IJEj8JHyCIIghh6QfAQkQPwmfIAiCIOlHRYziJ+ETBEEQAEj6kRKD+En4BEEQRAuSfsREKH4SPkEQBNEBST8GIhA/CZ8gCILogqQfEyGKn4RPEARBOELSj5EQxE/CJwiCIHpC0o8ZjeIn4RMEQRB9IeknAA3iJ+ETBEEQAyHpJ4QA4ifhEwRBEK4g6ScIH+In4RMEQRCuIeknDA/iJ+ETBEEQniDpJxAX4ifhEwRBEJ4h6SeUPuIn4RMEQRC+IOknGAfxk/AJgiAI3zDOedxlIAZQumZ1HmhVAgiCIAjCF/8/DdxC4c0HykYAAAAASUVORK5CYII="
+          alt="Mate App Stack" />
+      </a>
+
+      <div class="nav-links">
+        <a href="#services">Layanan</a>
+        <a href="#why">Keunggulan</a>
+        <a href="#process">Proses</a>
+        <a href="#pricing">Paket</a>
+        <a href="#contact">Kontak</a>
+      </div>
+
+      <a class="nav-cta desktop" href="#contact">
+        Konsultasi Gratis
+        <span aria-hidden="true">↗</span>
+      </a>
+
+      <button class="menu-btn" aria-label="Buka menu" id="menuBtn">☰</button>
+      <div class="mobile-menu" id="mobileMenu">
+        <a href="#services">Layanan</a>
+        <a href="#why">Keunggulan</a>
+        <a href="#process">Proses</a>
+        <a href="#pricing">Paket</a>
+        <a href="#contact">Kontak</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot">✓</span>
+            Solusi digital untuk bisnis yang ingin tumbuh
+          </div>
+          <h1>
+            Dari ide menjadi <span class="gradient-text">produk digital</span> yang bekerja.
+          </h1>
+          <p class="hero-copy">
+            Kami membantu perusahaan membangun website, web app, dan sistem internal yang cepat, terukur, mudah
+            digunakan, serta siap berkembang bersama bisnis Anda.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contact">Mulai Proyek <span>↗</span></a>
+            <a class="btn btn-secondary" href="#services">Lihat Layanan <svg width="10" height="10" viewBox="0 0 24 24"
+                fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"
+                style="margin-left: 2px; vertical-align: middle; transform: translateY(-1px);">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg></a>
+          </div>
+          <div class="trust-row">
+            <div class="trust-item"><span class="check">✓</span> UI/UX terstruktur</div>
+            <div class="trust-item"><span class="check">✓</span> Responsive & cepat</div>
+            <div class="trust-item"><span class="check">✓</span> Scalable architecture</div>
+          </div>
+        </div>
+
+        <div class="hero-visual" aria-label="Ilustrasi dashboard aplikasi">
+          <div class="orb one"></div>
+          <div class="orb two"></div>
+          <div class="dashboard">
+            <div class="window-bar">
+              <div class="dots"><span></span><span></span><span></span></div>
+              <div class="mini-pill">Live System</div>
+            </div>
+            <div class="app-shell">
+              <div class="sidebar">
+                <div class="side-logo"></div>
+                <div class="side-line active"></div>
+                <div class="side-line"></div>
+                <div class="side-line"></div>
+                <div class="side-line"></div>
+              </div>
+              <div class="content">
+                <div class="content-top">
+                  <div class="skeleton-title"></div>
+                  <div class="avatar"></div>
+                </div>
+                <div class="metrics">
+                  <div class="metric"><small>Revenue</small><strong>+24.8%</strong></div>
+                  <div class="metric"><small>Orders</small><strong>1,284</strong></div>
+                  <div class="metric"><small>Growth</small><strong>+18%</strong></div>
+                </div>
+                <div class="chart">
+                  <svg viewBox="0 0 400 150" preserveAspectRatio="none" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="area" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="0%" stop-color="#2563EB" stop-opacity=".24" />
+                        <stop offset="100%" stop-color="#2563EB" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path
+                      d="M0,122 C38,112 45,86 86,94 C123,101 139,63 177,71 C216,79 233,41 270,54 C309,66 335,26 400,34 L400,150 L0,150 Z"
+                      fill="url(#area)" />
+                    <path
+                      d="M0,122 C38,112 45,86 86,94 C123,101 139,63 177,71 C216,79 233,41 270,54 C309,66 335,26 400,34"
+                      fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" />
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="float-card">
+            <div class="icon">↗</div>
+            <strong>Sistem lebih efisien</strong>
+            <span>Automasi proses dan data dalam satu platform.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Layanan Kami</div>
+            <h2 class="section-title">Satu partner untuk kebutuhan digital perusahaan.</h2>
+          </div>
+          <p class="section-copy">Kami fokus pada solusi yang bukan hanya terlihat bagus, tetapi juga membantu
+            operasional dan pertumbuhan bisnis.</p>
+        </div>
+
+        <div class="service-grid">
+          <article class="service-card">
+            <div class="service-icon">◫</div>
+            <h3>Company Website</h3>
+            <p>Website profesional untuk membangun kredibilitas, memperkuat brand, dan menghasilkan peluang baru.</p>
+            <ul class="feature-list">
+              <li>Company profile & landing page</li>
+              <li>SEO-ready & responsive</li>
+              <li>CMS yang mudah dikelola</li>
+              <li>Optimasi performa</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⌘</div>
+            <h3>Web Application</h3>
+            <p>Aplikasi berbasis web untuk layanan digital, platform bisnis, dashboard dan portal pelanggan.</p>
+            <ul class="feature-list">
+              <li>Custom workflow & dashboard</li>
+              <li>Role & permission management</li>
+              <li>API & third-party integration</li>
+              <li>Scalable development</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">⚙</div>
+            <h3>Sistem Internal</h3>
+            <p>Digitalisasi proses kerja internal agar data terpusat, aktivitas terukur, dan tim bekerja lebih efisien.
+            </p>
+            <ul class="feature-list">
+              <li>ERP / CRM / HR / Inventory</li>
+              <li>Approval & reporting system</li>
+              <li>Automasi proses bisnis</li>
+              <li>Integrasi sistem existing</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="why">
+      <div class="container why-grid">
+        <div class="why-panel">
+          <div class="section-kicker" style="color:#7DD3FC">Built for business</div>
+          <h3>Teknologi yang mengikuti alur bisnis Anda.</h3>
+          <p>Kami tidak memaksakan template ke proses perusahaan. Solusi disusun berdasarkan kebutuhan, pengguna, data,
+            dan target bisnis.</p>
+          <div class="stack-row">
+            <span class="stack-chip">UI/UX</span>
+            <span class="stack-chip">Frontend</span>
+            <span class="stack-chip">Backend</span>
+            <span class="stack-chip">Database</span>
+            <span class="stack-chip">API</span>
+            <span class="stack-chip">Cloud</span>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-kicker">Kenapa Mate App Stack</div>
+          <h2 class="section-title">Lebih dari sekadar “buat website”.</h2>
+          <p class="section-copy" style="margin-bottom:28px">Kami melihat proyek sebagai bagian dari sistem bisnis yang
+            harus mudah dipakai hari ini dan mudah dikembangkan besok.</p>
+          <div class="benefits">
+            <div class="benefit"><span class="benefit-num">01</span><strong>Business-first</strong>
+              <p>Fitur diprioritaskan berdasarkan kebutuhan dan dampak ke bisnis.</p>
+            </div>
+            <div class="benefit"><span class="benefit-num">02</span><strong>Clean UI/UX</strong>
+              <p>Antarmuka jelas, konsisten, dan nyaman untuk pengguna.</p>
+            </div>
+            <div class="benefit"><span class="benefit-num">03</span><strong>Maintainable</strong>
+              <p>Struktur sistem rapi agar mudah dirawat dan dikembangkan.</p>
+            </div>
+            <div class="benefit"><span class="benefit-num">04</span><strong>Transparent</strong>
+              <p>Progress, scope, dan prioritas dibuat jelas sejak awal.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process" id="process">
+      <div class="container">
+        <div class="section-kicker" style="color:#7DD3FC">Cara Kerja</div>
+        <h2 class="section-title">Proses sederhana, hasil terarah.</h2>
+        <p class="section-copy">Mulai dari memahami kebutuhan hingga produk siap digunakan dan dikembangkan.</p>
+        <div class="steps">
+          <article class="step">
+            <div class="step-no">1</div>
+            <h3>Discovery</h3>
+            <p>Memahami bisnis, user, masalah, dan target proyek.</p>
+          </article>
+          <article class="step">
+            <div class="step-no">2</div>
+            <h3>Design</h3>
+            <p>Menyusun user flow, wireframe, dan interface yang konsisten.</p>
+          </article>
+          <article class="step">
+            <div class="step-no">3</div>
+            <h3>Development</h3>
+            <p>Membangun sistem, integrasi, testing, dan optimasi.</p>
+          </article>
+          <article class="step">
+            <div class="step-no">4</div>
+            <h3>Launch & Support</h3>
+            <p>Deploy, dokumentasi, dan pengembangan lanjutan.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Pilihan Paket</div>
+            <h2 class="section-title">Paket Jasa Pembuatan Aplikasi</h2>
+          </div>
+          <p class="section-copy">
+            Solusi fleksibel dan terstruktur yang dapat disesuaikan dengan skala dan tahap pertumbuhan bisnis Anda.
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- 01 STARTER -->
+          <article class="pricing-card">
+            <div class="pricing-header">
+              <div class="pricing-no">01 — STARTER</div>
+              <h3 class="pricing-title">STARTER</h3>
+              <div class="pricing-subtitle">Company Profile &amp; Landing Page</div>
+              <p class="pricing-desc">
+                Untuk bisnis yang ingin tampil profesional di internet, meningkatkan kredibilitas, dan mengubah traffic
+                menjadi calon pelanggan.
+              </p>
+              <div class="pricing-cost">
+                <span class="pricing-cost-label">Mulai dari</span>
+                <span class="pricing-cost-value">Rp 5.000.000</span>
+              </div>
+            </div>
+
+            <div class="pricing-body">
+              <div>
+                <div class="pricing-group-title">Website &amp; Digital Presence</div>
+                <ul class="pricing-feature-items">
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Company Profile &amp; Landing Page</strong>
+                      <p>Website profesional untuk menampilkan profil perusahaan, layanan, portofolio, legalitas,
+                        kontak, atau halaman promosi produk tertentu.</p>
+                    </div>
+                  </li>
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Desain Responsif Modern</strong>
+                      <p>Tampilan otomatis menyesuaikan HP, tablet, dan desktop sehingga nyaman digunakan tanpa zoom
+                        atau geser ke samping.</p>
+                    </div>
+                  </li>
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Form Kontak &amp; WhatsApp Integration</strong>
+                      <p>Pengunjung dapat langsung menghubungi tim melalui WhatsApp atau form kontak hanya dengan satu
+                        klik.</p>
+                    </div>
+                  </li>
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>On-Page SEO Setup</strong>
+                      <p>Struktur halaman, heading, metadata, URL, dan elemen dasar SEO disiapkan agar website lebih
+                        mudah dipahami dan ditemukan Google.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <a class="btn btn-secondary pricing-btn" href="#contact">Pilih Paket Starter <span>↗</span></a>
+          </article>
+
+          <!-- 02 GROWTH -->
+          <article class="pricing-card featured">
+            <div class="featured-badge">⭐ RECOMMENDED</div>
+            <div class="pricing-header">
+              <div class="pricing-no">02 — GROWTH</div>
+              <h3 class="pricing-title">GROWTH</h3>
+              <div class="pricing-subtitle">Web App &amp; Customer Portal</div>
+              <p class="pricing-desc">
+                Untuk bisnis yang mulai membutuhkan sistem digital untuk mengelola pengguna, data, transaksi, dan proses
+                bisnis secara online.
+              </p>
+              <div class="pricing-cost">
+                <span class="pricing-cost-label">Mulai dari</span>
+                <span class="pricing-cost-value">Rp 35.000.000</span>
+              </div>
+            </div>
+
+            <div class="pricing-body">
+              <div class="pricing-plus-badge">Semua fitur STARTER, plus:</div>
+
+              <div>
+                <div class="pricing-group-title">Application &amp; User Management</div>
+                <ul class="pricing-feature-items">
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Web Application / Customer Portal</strong>
+                      <p>Website berkembang menjadi aplikasi yang dapat memproses data, transaksi, membership,
+                        dashboard, maupun portal khusus pelanggan.</p>
+                    </div>
+                  </li>
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>User Authentication &amp; Role Management</strong>
+                      <p>Sistem login dan hak akses bertingkat untuk membedakan akses Admin, Staff, Manager, Customer,
+                        dan role lainnya.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="pricing-group-title">Integration &amp; Infrastructure</div>
+                <ul class="pricing-feature-items">
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>API &amp; Third-Party Integration</strong>
+                      <p>Integrasi dengan layanan seperti payment gateway, WhatsApp notification, logistik, email,
+                        maupun layanan pihak ketiga lainnya.</p>
+                    </div>
+                  </li>
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Database &amp; Scalable Backend</strong>
+                      <p>Fondasi backend dan database dirancang agar dapat berkembang seiring bertambahnya pengguna,
+                        transaksi, dan kebutuhan bisnis.</p>
+                    </div>
+                  </li>
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>High Concurrency</strong>
+                      <p>Dirancang untuk menghadapi
+                        traffic tinggi dan penggunaan secara bersamaan.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <a class="btn btn-primary pricing-btn" href="#contact">Pilih Paket Growth <span>↗</span></a>
+          </article>
+
+          <!-- 03 ENTERPRISE -->
+          <article class="pricing-card">
+            <div class="pricing-header">
+              <div class="pricing-no">03 — ENTERPRISE</div>
+              <h3 class="pricing-title">ENTERPRISE</h3>
+              <div class="pricing-subtitle">Corporate System &amp; Business Automation</div>
+              <p class="pricing-desc">
+                Untuk perusahaan yang membutuhkan sistem terintegrasi untuk mengontrol operasional, mengotomatisasi
+                proses, dan menghubungkan berbagai sistem bisnis.
+              </p>
+              <div class="pricing-cost">
+                <span class="pricing-cost-label">Mulai dari</span>
+                <span class="pricing-cost-value">Rp 80.000.000</span>
+              </div>
+            </div>
+
+            <div class="pricing-body">
+              <div class="pricing-plus-badge">Semua fitur GROWTH, plus:</div>
+
+              <div>
+                <div class="pricing-group-title">Enterprise Business System</div>
+                <ul class="pricing-feature-items">
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Internal System, ERP &amp; CRM</strong>
+                      <p>Membangun sistem internal yang mengintegrasikan operasional, inventory, finance, sales,
+                        customer management, HR, atau kebutuhan bisnis lainnya.</p>
+                    </div>
+                  </li>
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Custom Workflow Automation</strong>
+                      <p>Mengotomatisasi pekerjaan repetitif seperti reminder invoice, approval, follow-up, rekap,
+                        notifikasi, dan proses administratif lainnya.</p>
+                    </div>
+                  </li>
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Multi-Level Approval &amp; Advanced Reporting</strong>
+                      <p>Alur persetujuan bertingkat lengkap dengan dashboard, laporan, histori aktivitas, dan audit
+                        trail sehingga setiap proses dapat ditelusuri.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <div class="pricing-group-title">Enterprise Integration</div>
+                <ul class="pricing-feature-items">
+                  <li class="pricing-item">
+                    <span class="pricing-item-check">✓</span>
+                    <div class="pricing-item-content">
+                      <strong>Legacy &amp; Existing System Integration</strong>
+                      <p>Menghubungkan aplikasi baru dengan sistem lama, software existing, database, mesin fingerprint,
+                        accounting system, atau perangkat lain yang sudah digunakan perusahaan.</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <a class="btn btn-secondary pricing-btn" href="#contact">Pilih Paket Enterprise <span>↗</span></a>
+          </article>
+        </div>
+
+        <!-- Matriks Perbandingan Fitur Lengkap -->
+        <div class="table-section-head">
+          <div class="section-kicker">Tabel Perbandingan</div>
+          <h3 class="section-title" style="font-size: clamp(26px, 3.2vw, 38px);">Matriks Fitur &amp; Kapabilitas</h3>
+          <p class="section-copy" style="font-size: 15px; margin: 10px auto 0;">
+            Bandingkan seluruh cakupan fitur dan kapabilitas teknologi untuk setiap paket layanan.
+          </p>
+        </div>
+
+        <div class="table-card">
+          <div class="table-responsive">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>Fitur &amp; Cakupan</th>
+                  <th class="col-starter col-center">STARTER</th>
+                  <th class="featured-col col-growth col-center">GROWTH ⭐</th>
+                  <th class="col-enterprise col-center">ENTERPRISE</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Positioning</td>
+                  <td class="col-center col-starter"><span class="pill-spec">Digital Presence</span></td>
+                  <td class="col-center featured-col col-growth"><span class="pill-spec">Business Application</span>
+                  </td>
+                  <td class="col-center col-enterprise"><span class="pill-spec">Corporate System</span></td>
+                </tr>
+                <tr>
+                  <td>Cocok untuk</td>
+                  <td class="col-center col-starter"><span class="pill-spec">UMKM, Company, Brand</span></td>
+                  <td class="col-center featured-col col-growth"><span class="pill-spec">Startup &amp; Growing
+                      Business</span></td>
+                  <td class="col-center col-enterprise"><span class="pill-spec">Corporate &amp; Enterprise</span></td>
+                </tr>
+                <tr>
+                  <td>Company Profile</td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Landing Page</td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Responsive Design</td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Contact &amp; WhatsApp</td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>On-Page SEO</td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Web Application</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <!-- <tr>
+                  <td>SaaS MVP</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr> -->
+                <tr>
+                  <td>Customer Portal</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Authentication &amp; Roles</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>API &amp; 3rd-Party Integration</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Scalable Backend</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <!-- <tr>
+                  <td>Advanced Security</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr> -->
+                <tr>
+                  <td>High Concurrency</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-yes">✓</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>ERP / CRM</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-no">—</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Custom Workflow Automation</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-no">—</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Multi-Level Approval</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-no">—</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Advanced Reporting &amp; Audit Trail</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-no">—</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr>
+                  <td>Legacy System Integration</td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-no">—</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+                <tr class="highlight-row">
+                  <td><strong>Custom Business Process</strong></td>
+                  <td class="col-center"><span class="check-no">—</span></td>
+                  <td class="col-center featured-col"><span class="check-no">—</span></td>
+                  <td class="col-center"><span class="check-yes">✓</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <div class="section-kicker" style="color:#BFDBFE">Punya ide atau kebutuhan sistem?</div>
+            <h2>Mari bangun solusi digital yang tepat.</h2>
+            <p>Ceritakan kebutuhan bisnis Anda. Kami bantu memetakan solusi mulai dari scope, fitur utama, hingga
+              pendekatan pengembangannya.</p>
+          </div>
+          <div class="cta-actions">
+            <a class="btn btn-white"
+              href="https://wa.me/6285715099915?text=Halo%20Mate%20App%20Stack,%20saya%20ingin%20konsultasi%20mengenai%20proyek"
+              target="_blank" rel="noopener noreferrer">Konsultasi Proyek ↗</a>
+            <a class="btn btn-glass" href="#services">Lihat Layanan</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div class="footer-brand"><span class="footer-mark"></span> Mate App Stack</div>
+      <div>Website · Web App · Internal System</div>
+      <div>© <span id="year"></span> Mate App Stack</div>
+    </div>
+  </footer>
+
+  <script>
+    const btn = document.getElementById('menuBtn');
+    const menu = document.getElementById('mobileMenu');
+    btn?.addEventListener('click', () => {
+      menu.classList.toggle('open');
+      btn.textContent = menu.classList.contains('open') ? '×' : '☰';
+    });
+    document.querySelectorAll('#mobileMenu a').forEach(a => a.addEventListener('click', () => {
+      menu.classList.remove('open');
+      btn.textContent = '☰';
+    }));
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+
+  <!-- Floating WhatsApp Button (Ganti 6285715099915 dengan nomor WhatsApp Anda) -->
+  <a href="https://wa.me/6285715099915?text=Halo%20Mate%20App%20Stack,%20saya%20ingin%20konsultasi%20mengenai%20proyek"
+    class="floating-wa" target="_blank" rel="noopener noreferrer" aria-label="Konsultasi via WhatsApp"
+    title="Konsultasi via WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.05 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+  </a>
+</body>
+
+</html>
